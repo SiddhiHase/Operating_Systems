@@ -1,0 +1,99 @@
+#include<iostream>
+using namespace std;
+
+int process[]={0,1,2,3,4};
+	
+int  avail[1][3]={3,2,1};
+	
+	int allo[5][3]={ {1,1,2},
+				{2,1,2},
+				{3,0,1},
+				{0,2,0},
+				{1,1,2}
+			
+				};
+	
+       int maxi[5][3]={ {5,4,4},
+				{4,3,3},
+				{9,1,3},
+				{8,6,4},
+				{2,2,3}
+			
+				};
+	int need[5][3];
+
+void display(int mat[][3])
+{
+	for(int i=0;i<5;i++)
+	{
+		for(int j=0;j<3;j++)
+		{
+			cout<<mat[i][j]<<"\t";
+		}
+		cout<<"\n";
+	}
+	cout<<"\n\n";
+}
+
+void display_array(int arr[],int n)
+{
+	for(int i=0;i<n;i++)
+	{
+		cout<<arr[i]<<"\t";
+	}
+	cout<<"\n\n";
+	
+}
+
+void cal_need()
+{
+
+	for(int i=0;i<5;i++)
+	{
+		for(int j=0;j<3;j++)
+		{
+			need[i][j]=(maxi[i][j]-allo[i][j]);
+		}
+	}
+	
+}
+
+void banker()
+{
+	for(int i=0;i<5;i++)
+	{
+		for(int j=0;j<3;j++)
+		{
+			if(need[i][j]>avail[i][j])
+			{
+				continue;
+			}
+			else
+			{
+				cout<<process[i]<<"\t";
+				avail[i][j]=(avail[i][j]+allo[i][j]);
+			}
+		}
+	}
+	cout<<"\nFINAL AVAILABLE:\n";
+	display(avail);
+}
+int main()
+{
+	 
+	
+	cout<<"PROCESS\n";
+	display_array(process,5);
+	cout<<"AVAILABLE\n";
+	display_array(avail,3);			
+	cout<<"ALLOCATION\n";
+	display(allo);
+	cout<<"MAX\n";
+	display(maxi);
+	cal_need();
+	cout<<"NEED\n";
+	display(need);
+			
+	banker();	
+				
+}
